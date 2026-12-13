@@ -1,0 +1,34 @@
+version: "1.0.0"
+view_name: "transaction_risk_features"
+entity_key: "entity_id"
+timestamp_field: "event_ts"
+point_in_time_policy: "strict_lte"
+decimal_precision: 18
+decimal_scale: 4
+rounding_mode: "ROUND_HALF_EVEN"
+ttl_seconds: 86400
+features:
+  - name: "tx_count_1h"
+    aggregation: "count"
+    window_seconds: 3600
+    dtype: "INT64"
+    source_field: "tx_id"
+    description: "Total transactions for the entity within the last 1 hour."
+  - name: "tx_sum_24h_decimal"
+    aggregation: "sum_decimal"
+    window_seconds: 86400
+    dtype: "DECIMAL(18,4)"
+    source_field: "amount_decimal"
+    description: "Total transaction amount in DECIMAL(18,4) within the last 24 hours."
+  - name: "distinct_devices_7d"
+    aggregation: "count_distinct"
+    window_seconds: 604800
+    dtype: "INT64"
+    source_field: "device_id"
+    description: "Distinct device count associated with the entity within the last 7 days."
+  - name: "avg_ticket_30d_decimal"
+    aggregation: "avg_decimal"
+    window_seconds: 2592000
+    dtype: "DECIMAL(18,4)"
+    source_field: "amount_decimal"
+    description: "Average transaction ticket over 30 days computed as SUM/COUNT in DECIMAL(18,4)."

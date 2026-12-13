@@ -1,0 +1,42 @@
+version: "1.0.0"
+drift_thresholds:
+  psi_warning: "0.1000"
+  psi_critical: "0.2500"
+  ks_p_value_critical: "0.0100"
+  max_staleness_seconds: 86400
+
+fallback_policy:
+  default_action: "APPROVE_LOW_RISK"
+  rules:
+    - rule_id: "FB_HIGH_VELOCITY_1H"
+      feature: "tx_count_1h"
+      operator: ">="
+      threshold: "12"
+      action: "BLOCK_HIGH_VELOCITY"
+      reason_pt_br: "Bloqueio preventivo: alta frequencia de transacoes na ultima hora."
+    - rule_id: "FB_HIGH_AMOUNT_24H"
+      feature: "tx_sum_24h_decimal"
+      operator: ">="
+      threshold: "15000.0000"
+      action: "REVIEW_HIGH_AMOUNT"
+      reason_pt_br: "Revisao manual: volume acumulado em 24 horas acima do limite seguro."
+    - rule_id: "FB_MULTI_DEVICE_7D"
+      feature: "distinct_devices_7d"
+      operator: ">="
+      threshold: "4"
+      action: "REVIEW_MULTI_DEVICE"
+      reason_pt_br: "Revisao manual: multiplos dispositivos distintos nos ultimos 7 dias."
+
+shap_reason_templates_pt_br:
+  tx_count_1h:
+    positive_risk: "Frequencia elevada de transacoes na ultima hora aumentou o risco calculado."
+    negative_risk: "Baixa frequencia de transacoes na ultima hora reduziu o risco calculado."
+  tx_sum_24h_decimal:
+    positive_risk: "Volume financeiro acumulado nas ultimas 24 horas elevou o escore de risco."
+    negative_risk: "Volume financeiro acumulado em 24 horas manteve-se dentro do padrao seguro."
+  distinct_devices_7d:
+    positive_risk: "Quantidade de dispositivos distintos em 7 dias contribuiu para elevar o risco."
+    negative_risk: "Uso consistente de dispositivo conhecido em 7 dias reduziu o risco."
+  avg_ticket_30d_decimal:
+    positive_risk: "Ticket medio nos ultimos 30 dias elevou a sensibilidade de risco da operacao."
+    negative_risk: "Ticket medio dos ultimos 30 dias permaneceu alinhado ao perfil historico."
