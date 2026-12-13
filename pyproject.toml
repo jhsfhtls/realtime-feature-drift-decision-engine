@@ -13,6 +13,8 @@ dependencies = [
     "duckdb==2.0.1",
     "pydantic==2.14.4",
     "PyYAML==6.0.4",
+    "redis==8.2.0",
+    "tzdata==2026.6",
 ]
 
 [project.optional-dependencies]
