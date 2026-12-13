@@ -11,14 +11,22 @@ requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
     "duckdb==2.0.1",
+    "fastapi==0.168.0",
+    "httpx==0.29.0",
     "numpy==2.5.5",
     "pydantic==2.14.4",
     "PyYAML==6.0.4",
     "redis==8.2.0",
     "scikit-learn==1.10.0",
     "scipy==1.18.1",
+    "typer==0.29.3",
     "tzdata==2026.6",
+    "uvicorn==0.56.0",
 ]
+
+[project.scripts]
+rfd = "rfd_engine.cli:app"
+rfd-mcp = "rfd_engine.mcp.server:main"
 
 [project.optional-dependencies]
 dev = [
