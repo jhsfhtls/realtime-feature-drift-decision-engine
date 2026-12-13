@@ -15,6 +15,12 @@ from rfd_engine.features.online_store import (
     RedisOnlineStore,
     StaleFeatureError,
 )
+from rfd_engine.features.parity_auditor import (
+    ParityAuditReport,
+    ParityMismatch,
+    ParityViolationError,
+    SkewParityAuditor,
+)
 from rfd_engine.features.reducers import (
     FeatureVector,
     TemporalLeakageViolationError,
@@ -31,9 +37,13 @@ __all__ = [
     "OnlineFeatureRecord",
     "OnlineFeatureStore",
     "OnlineStoreUnavailableError",
+    "ParityAuditReport",
+    "ParityMismatch",
+    "ParityViolationError",
     "PointInTimeFeatureCompiler",
     "RedisClientProtocol",
     "RedisOnlineStore",
+    "SkewParityAuditor",
     "StaleFeatureError",
     "TemporalLeakageViolationError",
     "assert_no_future_leakage",
