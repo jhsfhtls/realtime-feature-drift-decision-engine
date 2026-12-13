@@ -14,11 +14,16 @@ Open-Core Real-Time ML Feature Platform & Decision Governance Engine featuring:
 - **FastAPI REST (`127.0.0.1:8130`):** `/api/v1/health`, `/api/v1/train-offline`, `/api/v1/materialize`, `/api/v1/verify-parity`, `/api/v1/score`, `/api/v1/simulate-drift`, `/api/v1/circuit-status`, `/api/v1/eval`
 - **Read-Only MCP (`rfd-mcp`):** `stdio` JSON-RPC 2.0 exposing `rfd_circuit_status`, `rfd_verify_parity`, `rfd_simulate_drift`, `rfd_explain_decision` wrapped in `<untrusted_data>`
 
-## Quality Gates (Local `.venv`)
+## Bootstrap & Quality Gates (Local `.venv`)
 
 ```powershell
-.venv\Scripts\ruff.exe check .
-.venv\Scripts\mypy.exe --strict src tests scripts
+# Windows PowerShell: create .venv, install pinned deps, seed ~/.rfd-engine/datasets, run smoke checks
+.\scripts\bootstrap.ps1
+
+# Linux / macOS
+./scripts/bootstrap.sh
+
+# Full test suite with >= 90% coverage gate
 .venv\Scripts\pytest.exe --cov=rfd_engine --cov-report=term-missing --cov-fail-under=90 -v
 ```
 
@@ -30,4 +35,4 @@ Open-Core Real-Time ML Feature Platform & Decision Governance Engine featuring:
 - [x] **Phase 03:** `DecisionServingRuntime`, Shadow Challenger, Top-3 SHAP PT-BR, `DecisionAuditLedger`
 - [x] **Phase 04:** `PsiKsDriftDetector`, `DriftCircuitBreaker`, Fallback Policy Engine, Evals export
 - [x] **Phase 05:** 4-Interface Parity (`SDK == CLI == FastAPI == MCP`), `>= 90%` coverage
-- [ ] **Phase 06:** Bootstrap scripts & C.O.R.E. integration
+- [x] **Phase 06:** Bootstrap scripts & C.O.R.E. integration (`POP_T_205`)
